@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Login Page</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: rgb(240, 148, 95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+
+  background-image: url("bg1.jpg");
+  background-size: cover;
+  background-repeat: no-repeat ;
+}
+
+.mark1{
+      width: 30px;
+      border-radius: 16px;
+      border: none;
+      background: #ffffff;
+      cursor: pointer;
+      position: fixed ;
+      left: 97%;
+      top: 1% ;
+    }
+
+.login-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 300px;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 91%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #6cb1ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4a90e2;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+  <h2>เข้าสู่ระบบ</h2>
+  
+  <input type="text" id="username" placeholder="ชื่อผู้ใช้">
+  <input type="password" id="password" placeholder="รหัสผ่าน">
+  
+  <button onclick="login()">Login</button>
+  
+  <p id="message" class="error"></p>
+</div>
+
+<img class="mark1" id="mark1" src="question.png"></img>
+
+<script>
+    function login() {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        const message = document.getElementById("message");
+
+        // ตัวอย่างกำหนด username/password แบบง่าย ๆ
+        const correctUser = "@admin" ;
+        const correctPass = "1234";
+
+    if (user === correctUser && pass === correctPass) {
+        alert("เข้าสู่ระบบสำเร็จ!");
+        window.location.href = "โครงงาน3.html"; // ไปหน้าอื่น
+    } else {
+        message.textContent = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+    }
+    }
+
+    document.getElementById('mark1').addEventListener('click', () => {
+      
+      const mark = window.open(
+        'คำถาม.html',
+        'iframePopup',
+        'width=900,height=600,menubar=no,toolbar=no,location=no,status=no' );
+      
+      if (!overlay) alert("error");
+    });
+
+</script>
+
+</body>
+</html>

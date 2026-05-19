@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Login Page</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background-color: rgb(240, 148, 95);
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  overflow: hidden ;
+      
+  background-image: url("bg2.jpg");
+  background-size: cover;
+  background-repeat: no-repeat ;
+}
+
+.mark1{
+      width: 30px;
+      border-radius: 16px;
+      border: none;
+      background: #ffffff;
+      cursor: pointer;
+      position: fixed ;
+      left: 97%;
+      top: 1% ;
+    }
+
+.map{
+  width: 410px;
+  height: 99vh;
+  background-image: url("map1.png");
+  background-color: #ffffff;
+  background-size: cover;
+  align-items: center;
+  justify-self: center;
+  border-radius: 16px;
+  border: none;
+  position: relative;
+}
+
+.p1{
+  width: 20px;
+  height: 4vh;
+  position: absolute;
+  top: 48.9%;
+  left: 54.5%;
+}
+
+.p2{
+  width: 20px;
+  height: 4vh;
+  position: absolute;
+  top: 42%;
+  left: 35%;
+}
+
+.p3{
+  width: 20px;
+  height: 4vh;
+  position: absolute;
+  top: 55%;
+  left: 28%;
+}
+
+.p4{
+  width: 20px;
+  height: 4vh;
+  position: absolute;
+  top: 71.5%;
+  left: 23%;
+}
+
+.p5{
+  width: 20px;
+  height: 4vh;
+  position: absolute;
+  top: 87.2%;
+  left: 48%;
+}
+
+
+</style>
+</head>
+
+<body>
+  
+
+
+  <div class="map" id="map" >
+    <img class="p1" id="p1" src="point.png"></img>
+    <img class="p2" id="p2" src="point.png"></img>
+    <img class="p3" id="p3" src="point.png"></img>
+    <img class="p4" id="p4" src="point.png"></img>
+    <img class="p5" id="p5" src="point.png"></img>
+
+  </div>
+
+  <img class="mark1" id="mark1" src="question.png"></img>
+  
+  
+
+
+
+  <script>
+    document.getElementById('mark1').addEventListener('click', () => {
+      
+      const mark = window.open(
+        'คำถาม.html',
+        'iframePopup',
+        'width=900,height=600,menubar=no,toolbar=no,location=no,status=no' );
+      
+      if (!overlay) alert("error");
+    });
+
+    //พิกัด//
+    document.getElementById('p1').addEventListener('click', () => {
+      
+      const p1 = window.open(
+        'table1.html',
+        'iframePopup',
+        'width=900,height=600,menubar=no,toolbar=no,location=no,status=no' );
+      
+      if (!overlay) alert("error");
+    });
+    document.getElementById('p2').addEventListener('click', () => {
+      
+      const p2 = window.open(
+        'table2.html',
+        'iframePopup',
+        'width=900,height=600,menubar=no,toolbar=no,location=no,status=no' );
+      
+      if (!overlay) alert("error");
+    });
+    document.getElementById('p3').addEventListener('click', () => {
+      
+      const p3 = window.open(
+        'table3.html',
+        'iframePopup',
+        'width=900,height=600,menubar=no,toolbar=no,location=no,status=no' );
+      
+      if (!overlay) alert("error");
+    });
+    document.getElementById('p4').addEventListener('click', () => {
+      
+      const p4 = window.open(
+        'table4.html',
+        'iframePopup',
+        'width=900,height=600,menubar=no,toolbar=no,location=no,status=no' );
+      
+      if (!overlay) alert("error");
+    });
+    document.getElementById('p5').addEventListener('click', () => {
+      
+      const p5 = window.open(
+        'table5.html',
+        'iframePopup',
+        'width=900,height=600,menubar=no,toolbar=no,location=no,status=no' );
+      
+      if (!overlay) alert("error");
+    });
+
+
+
+  </script>
+
+
+
+</body>
+</html>

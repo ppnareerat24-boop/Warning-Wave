@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>อุณหภูมิ</title>
+
+<style>
+body { 
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%; 
+  margin-top: 20px; 
+}
+
+th, td { 
+  border: 1px solid #ddd; 
+  padding: 12px; 
+  text-align: left; 
+}
+        
+th { 
+  background-color: #f4f4f4; 
+}
+        
+tr:nth-child(even) { 
+  background-color: #fafafa; 
+}
+
+
+
+</style>
+</head>
+
+<body>
+  <h2>อุณหภูมิ</h2>
+    <div id="loading">กำลังโหลดข้อมูล...</div>
+    <table id="data-table" style="display:none;">
+        <thead id="table-head"></thead>
+        <tbody id="table-body"></tbody>
+    </table>
+
+    <script>
+const webAppUrl = 'https://script.google.com/macros/s/AKfycbyryhwlMovwfxOVGivMFHowJTY5azaBocv-QEYeZq9SSxyOtdAOcVTe4NGmi6kl6fHj/exec';
+
+async function fetchData() {
+    try {
+        const response = await fetch(webAppUrl);
+        const data = await response.json();
+        
+        if (data.length > 0) {
+            displayData(data);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('loading').innerText = 'เกิดข้อผิดพลาดในการดึงข้อมูล';
+    }
+}
+
+function displayData(data) {
+    const head = document.getElementById('table-head');
+    const body = document.getElementById('table-body');
+
+    // ✅ สร้าง Header
+    let headHtml = '<tr>';
+    data[0].forEach(cell => headHtml += `<th>${cell}</th>`);
+    headHtml += '</tr>';
+    head.innerHTML = headHtml;
+
+    // ✅ เอาข้อมูลจริง (ตัด header ออก)
+    let rows = data.slice(1);
+
+    // ✅ เรียงจาก ล่าสุด → เก่าสุด
+    rows.sort((a, b) => {
+        const dateA = new Date(a[0]);
+        const dateB = new Date(b[0]);
+        return dateB - dateA;
+    });
+
+    // ✅ สร้างตาราง
+    let bodyHtml = '';
+
+    rows.forEach(row => {
+        bodyHtml += '<tr>';
+
+        row.forEach((cell, index) => {
+
+            if (index === 0) {
+                const date = new Date(cell);
+
+                const thaiTime = date.toLocaleString("th-TH", {
+                    timeZone: "Asia/Bangkok"
+                });
+
+                bodyHtml += `<td>${thaiTime}</td>`;
+            } else {
+                bodyHtml += `<td>${cell}</td>`;
+            }
+
+        });
+
+        bodyHtml += '</tr>';
+    });
+
+    body.innerHTML = bodyHtml;
+
+    // แสดงผล
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('data-table').style.display = 'table';
+}
+
+fetchData();
+</script>
+  
+
+
+</body>
+</html>
